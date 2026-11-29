@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beli Circles & Study Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product team's playable pitch, friendly and confident, like a shipped app.
+   IDEA: the page is the app itself; a real phone you tap through, with the pitch beside it.
+   PICTURE: one large interactive phone in Beli teal and white, every screen clickable.
+   COLOUR and TYPE: deep Beli teal band, mint support, one coral accent for "concept" marks; Figtree throughout.
+   LAYOUT: steps | phone | why-it-works on desktop; phone + notes on tablets; chips, phone, notes on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f6,#0a1c1b);--ink:light-dark(#10211f,#e6f0ee);--mut:light-dark(#55706c,#9bb4af);--card:light-dark(#ffffff,#122927);--line:light-dark(#d7e4e1,#21403c);--band:#0f3440;--teal:#24505c;--mint:#e2f1ed;--acc:#ff6a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:#f2fbf9}
+.top .in{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+.tag{font-size:14px;color:#a9d8cf;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0;text-wrap:balance;font-weight:800;max-width:20ch}
+.lede{margin:0;max-width:62ch;font-size:17px;color:#cfe8e3}
+.disc{font-size:13px;color:#9cc7bf;margin:0}
+.ideas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ideas button{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid #4f8c85;background:transparent;color:#e9f7f4;font-weight:700;font-size:16px}
+.ideas button.on{background:#f2fbf9;color:var(--band);border-color:#f2fbf9}
+.take{max-width:1240px;margin:0 auto 22px;font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.2;text-wrap:balance}
+.take small{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:6px}
+.stage{display:grid;gap:28px;grid-template-columns:230px 372px minmax(0,1fr);grid-template-areas:"steps phone why";align-items:start;max-width:1240px;margin:0 auto}
+.steps{grid-area:steps}.pw{grid-area:phone;position:sticky;top:16px}.why{grid-area:why}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid transparent;background:transparent;font-weight:600;font-size:15px;color:var(--mut)}
+.steps button .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--line);color:var(--ink)}
+.steps button:hover{background:var(--card)}
+.steps button.on{background:var(--card);border-color:var(--line);color:var(--ink)}
+.steps button.on .n{background:var(--teal);color:#fff}
+.steps .hint{font-size:13px;color:var(--mut);margin:12px 4px 0}
+.why{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.why .k{margin:0;font-size:14px;color:var(--mut)}
+.why h2{font-size:30px;line-height:1.1;margin:6px 0 10px;text-wrap:balance}
+.why h4{font-size:16px;margin:20px 0 8px}
+.why ul{margin:0;padding-left:20px}.why li{margin:4px 0}
+.ev{border-top:1px solid var(--line);padding:12px 0}
+.ev .st{display:block;font-size:30px;font-weight:800;color:light-dark(var(--teal),#8fd6c9);line-height:1.1}
+.ev p{margin:2px 0}.ev small{color:var(--mut);font-size:13px}
+.pn{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pn button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700}
+.pn button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.launch{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.launch h3{grid-column:1/-1;margin:0;font-size:26px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.lc b{font-size:17px}.lc ul{margin:8px 0 0;padding-left:18px}.lc li{margin:3px 0}
+footer{max-width:1240px;margin:0 auto;font-size:13px;color:var(--mut)}
+footer p{margin:6px 0}
+/* phone */
+.phone{width:min(372px,100%);height:760px;margin:0 auto;background:#151a1a;border-radius:50px;padding:11px;box-shadow:0 30px 60px -25px rgba(5,40,37,.55),inset 0 0 0 2px #2c3434}
+.scr{position:relative;height:100%;border-radius:40px;background:#fff;color:#172120;overflow:hidden;display:flex;flex-direction:column;font-size:14px;line-height:1.4}
+.sb{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 6px;font-weight:700;font-size:13px}
+.sb .isl{width:92px;height:24px;background:#151a1a;border-radius:20px}
+.bd{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.tb{flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #edf0ef;padding:8px 6px 18px;background:#fff}
+.tb button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:10.5px;color:#5c6866;min-width:52px;min-height:44px;padding:0}
+.tb button.on{color:var(--teal);font-weight:700}
+.tb .plus{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.scr svg{flex:none}
+.pad{padding:12px 16px 20px}
+.nav{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding:4px 10px 8px;border-bottom:1px solid #eef1f0}
+.nav b{text-align:center;font-size:15px}
+.nav button{border:0;background:none;min-height:40px;color:var(--teal);font-weight:600;display:flex;align-items:center;padding:0 6px}
+.nav button:last-child{justify-content:flex-end}
+.srch{display:flex;align-items:center;gap:8px;background:#f1f3f3;border-radius:12px;padding:10px 12px;color:#172120;margin:4px 16px 0}
+.pad .srch{margin:0 0 10px}
+.cur{width:1.5px;height:16px;background:var(--teal);animation:bl 1s steps(1) infinite;margin-left:-6px}
+@keyframes bl{50%{opacity:0}}
+.mut{color:#6a7775}
+.segt{display:flex;border-bottom:1px solid #e9eded;margin-top:10px;padding:0 8px}
+.segt button{flex:1;border:0;background:none;padding:10px 4px;min-height:42px;font-weight:600;color:#6a7775;border-bottom:2.5px solid transparent;font-size:13.5px;display:flex;justify-content:center;align-items:center;gap:5px}
+.segt button.on{color:var(--teal);border-color:var(--teal)}
+.new{font-style:normal;font-size:10px;background:var(--acc);color:#fff;border-radius:6px;padding:1px 5px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f2}
+.rt{flex:1;display:grid}.rt b{font-size:14.5px}.rt small{color:#6a7775;font-size:12.5px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#7aa9a3;font-size:14px}
+.av.sq{border-radius:11px}
+.pill{border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;min-height:34px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pill.ghost{background:#e9efee;color:#3f5653}
+.pill.sm{padding:5px 12px;min-height:30px}
+.cta{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:700;font-size:15px;min-height:48px;margin-top:12px}
+.cta.sec{background:var(--mint);color:var(--teal)}
+.txt{border:0;background:none;color:var(--teal);font-weight:700;width:100%;min-height:44px}
+.createc{display:flex;gap:12px;align-items:center;width:100%;border:1.5px dashed #a7c9c3;border-radius:14px;background:#f6fbfa;padding:12px;text-align:left;margin-top:14px}
+.createc .av{background:var(--teal)}
+.createc small{display:block;color:#6a7775}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px}
+.sec b{font-size:15.5px}.sec small{color:#6a7775}
+.lbl{font-size:12.5px;font-weight:700;color:#6a7775;margin:14px 0 6px}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#4e6461;background:#f3f7f6;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.note svg{color:var(--teal);margin-top:1px}
+.fl{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:#55625f;margin-top:12px}
+.fl em{font-style:normal;font-weight:500;color:#8a9694}
+.fl input,.fl textarea,.fl select{font-size:16px;font-weight:500;color:#172120;border:1px solid #dbe3e1;border-radius:11px;padding:10px 12px;background:#fff;width:100%;resize:none}
+.cover{height:92px;border-radius:16px;display:flex;align-items:flex-end;padding:12px 14px;color:#fff;font-weight:800;font-size:19px}
+.sw{display:flex;gap:8px;margin-top:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d4dddb}
+.sw button.on{box-shadow:0 0 0 2.5px var(--teal)}
+.opts{display:grid;gap:8px}
+.opt2{display:flex;gap:10px;text-align:left;border:1.5px solid #dfe7e5;border-radius:13px;padding:10px 12px;background:#fff}
+.opt2.on{border-color:var(--teal);background:#f4faf9}
+.opt2 .rd{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #a9b9b6;margin-top:2px}
+.opt2.on .rd{border:5px solid var(--teal)}
+.opt2 small{display:block;color:#6a7775;font-size:12px}
+.center{text-align:center}
+.okc{width:58px;height:58px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;margin:10px auto 6px}
+.center h3{margin:4px 0;font-size:20px}
+.linkbox{display:flex;align-items:center;gap:8px;border:1px solid #dbe3e1;border-radius:12px;padding:6px 6px 6px 12px;margin-top:14px;text-align:left}
+.linkbox span{flex:1;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.apps button{border:0;background:none;display:grid;justify-items:center;gap:4px;font-size:11.5px;padding:6px 0;border-radius:12px;min-height:44px}
+.apps button.on{background:#eef5f4}
+.appi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+.chat{background:#f1f3f3;border-radius:16px;padding:10px;margin-top:12px;text-align:left}
+.chat .h{font-size:11.5px;color:#6a7775;text-align:center;margin-bottom:6px}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 11px;max-width:85%;margin-bottom:6px;font-size:13px}
+.lp{background:#fff;border-radius:14px;overflow:hidden;max-width:85%}
+.lp .c{height:54px;display:flex;align-items:flex-end;padding:6px 10px;color:#fff;font-weight:800}
+.lp div:last-child{padding:7px 10px}.lp small{display:block;color:#6a7775;font-size:11.5px}
+.url{flex:none;margin:0 12px 6px;background:#f1f3f3;border-radius:10px;padding:7px 10px;font-size:12.5px;display:flex;gap:6px;align-items:center;justify-content:center;color:#3f4f4d}
+.chdr{color:#fff;padding:12px 16px 16px}
+.chdr h3{margin:4px 0 0;font-size:23px;line-height:1.1}
+.chdr span,.chdr small{font-size:12.5px;opacity:.9}
+.chtop{display:flex;justify-content:space-between;margin-bottom:4px}
+.chtop button{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.chact{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill.w{background:#fff;color:var(--teal)}.pill.w2{background:rgba(255,255,255,.2);color:#fff}
+.heat{height:5px;border-radius:3px;background:#edf2f1;margin-top:5px;overflow:hidden}
+.heat i{display:block;height:100%;background:linear-gradient(90deg,#7cc4b6,var(--teal));border-radius:3px;transition:width .4s}
+.who{display:grid;justify-items:end;gap:2px}
+.stk{display:flex}.stk span{width:20px;height:20px;border-radius:50%;border:2px solid #fff;margin-left:-6px;font-size:9px;display:grid;place-items:center;color:#fff;font-weight:700}
+.who small{font-size:11px;color:#6a7775;white-space:nowrap}
+.heart{border:1.5px solid #cfe0dc;background:#fff;color:var(--teal);border-radius:999px;font-size:12px;font-weight:700;padding:5px 10px;min-height:32px;white-space:nowrap}
+.heart.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pollh{background:#f3f7f6;border-radius:14px;padding:12px;margin-top:6px}
+.pollh b{display:block}.pollh small{color:#6a7775}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;border:1.5px solid #dfe7e5;border-radius:13px;background:#fff;padding:13px 12px;margin-top:8px;overflow:hidden;text-align:left;min-height:50px}
+.opt .bar{position:absolute;inset:0 auto 0 0;background:#e5f2ef;transition:width .5s ease}
+.opt.on{border-color:var(--teal)}.opt.on .bar{background:#cde8e2}
+.opt span{position:relative}.opt .ol{font-weight:700;display:flex;gap:6px;align-items:center}
+.opt em{font-style:normal;font-size:10.5px;background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px}
+.opt .op{font-weight:700;color:var(--teal)}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:#e6efed;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.num.g{background:var(--teal);color:#fff}
+.sc{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #2f9a6c;color:#2f9a6c;display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.sc.md{border-color:#c9a227;color:#a7851a}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 8px}
+.chip{border:1.5px solid #d8e3e0;background:#fff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.f{background:var(--teal);color:#fff;border-color:var(--teal);font-size:12px;padding:5px 11px;min-height:30px}
+.segm{display:flex;background:#eef2f1;border-radius:12px;padding:3px}
+.segm button{flex:1;border:0;background:none;border-radius:9px;font-size:12px;font-weight:700;color:#55625f;min-height:36px;padding:4px}
+.segm button.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.month{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.month small{color:var(--acc);font-weight:700}
+.row.me{background:#f0f8f6;border-radius:12px;padding:10px 8px;border:0}
+.val{text-align:right;font-weight:800;color:var(--teal);font-size:14px;white-space:nowrap}
+.val small{display:block;font-weight:500;color:#6a7775;font-size:11px}
+.role{font-size:11px;font-weight:700;background:var(--mint);color:var(--teal);border-radius:6px;padding:2px 6px;margin-left:6px}
+.more{border:0;background:#f1f3f3;border-radius:50%;width:34px;height:34px;font-weight:800;color:#55625f}
+.acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px 48px;border-bottom:1px solid #f0f2f2}
+.setr{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid #f0f2f2;background:none;padding:13px 0;text-align:left;font-weight:600;min-height:46px}
+.setr span{color:#6a7775;font-weight:500;font-size:13px}
+.danger{border:0;background:none;color:#c8402a;font-weight:700;min-height:44px;margin-top:10px;width:100%}
+.scrim{position:absolute;inset:0;background:rgba(10,25,24,.45);z-index:5;animation:fd .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px 26px;z-index:6;animation:up .28s ease;max-height:86%;overflow-y:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#d6dddc;margin:0 auto 10px}
+.sheet h3{margin:6px 0;font-size:19px;line-height:1.2}
+.sheet p{margin:4px 0;color:#55625f}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fd{from{opacity:0}}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#172120;color:#fff;border-radius:14px;padding:9px 16px;font-size:13px;font-weight:600;z-index:9;width:max-content;max-width:88%;text-align:center;animation:fd .2s}
+.gate{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#172120;color:#fff;padding:12px 16px 22px;font-size:13px}
+.gate .pill{background:#fff;color:#172120}
+/* beli home */
+.bh{display:flex;justify-content:space-between;align-items:center;padding:2px 16px 8px}
+.wm{font-family:'DM Serif Display',Georgia,serif;font-size:31px;font-weight:400;color:var(--teal);line-height:1}
+.sb.dk{background:#000;color:#fff}.sb.dk .isl{background:#222}
+.bh2{display:flex;justify-content:space-between;align-items:center;padding:2px 16px 6px}
+.xb{width:40px;height:40px;border-radius:50%;border:0;background:#e9ecec;color:#6a7775;display:grid;place-items:center}
+.itabs{display:flex;border-bottom:1px solid #e9eded;padding:0 4px}.itabs svg{width:16px;height:16px}
+.itabs button{flex:1 1 auto;border:0;background:none;display:flex;justify-content:center;align-items:center;gap:4px;padding:11px 2px;font-weight:700;font-size:12.5px;color:#172120;border-bottom:3px solid transparent;min-height:46px}
+.itabs button.on{color:var(--teal);border-color:var(--teal)}
+.bin{display:flex;align-items:center;gap:10px;border:1.5px solid #dfe5e4;border-radius:10px;padding:10px 12px;color:#8a9694;margin-bottom:8px;font-size:14px}
+.bin.dark{color:#172120}
+.rq{font-size:12px;padding:6px 11px;min-height:32px}
+.clk{flex:none;color:#8a9694}
+.grp{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e6ecea;border-radius:14px;margin-top:8px}
+.lockd{display:flex;flex-wrap:wrap;gap:6px;filter:blur(.2px)}
+.lockd span{background:#f1f4f4;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:#55625f}
+.ims{background:#fff;border:1px solid #e6eaea;border-radius:18px;padding:10px;margin-top:8px;text-align:left}
+.ims .ih{display:grid;justify-items:center;gap:3px;padding-bottom:8px;border-bottom:1px solid #f0f2f2;margin-bottom:8px;font-size:12px}
+.ims .ih .av{width:34px;height:34px;font-size:12px}
+.ims .bub{max-width:82%;padding:8px 12px;border-radius:18px;font-size:13.5px;margin:3px 0;width:fit-content}
+.ims .me{margin-left:auto;border-bottom-right-radius:5px}
+.ims .them{background:#e9e9eb;color:#111;border-bottom-left-radius:5px}
+.ims .bub a{color:inherit;text-decoration:underline;cursor:pointer;font-weight:600}
+.ims .who2{font-size:11px;color:#8a8a8e;margin:6px 0 0 6px}
+.lpc{display:block;margin:3px 0 3px auto;width:80%;border:0;padding:0;border-radius:16px;overflow:hidden;background:#e9e9eb;text-align:left;color:#111}
+.lpc .c{height:64px;display:flex;align-items:flex-end;padding:6px 10px;color:#fff;font-weight:800}
+.lpc .t{padding:7px 10px;font-size:12.5px}.lpc .t small{display:block;color:#6a6a6e}
+.ims .dl{text-align:right;font-size:11px;color:#8a8a8e}
+.drafted{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px;color:#6a7775;margin-top:12px}
+.lhero{position:relative;height:330px;background:#000;color:#fff;overflow:hidden}
+.lhero>svg{position:absolute;inset:0;width:100%;height:100%}
+.lhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,#000 100%)}
+.lhero .lt{position:absolute;top:2px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center}
+.lhero .wm{color:#fff}
+.lhero .lt button{border:0;background:none;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center}
+.lm{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;background:#1d4450;border-radius:11px;padding:3px}
+.lm button{border:0;background:none;color:#fff;padding:6px 16px;border-radius:8px;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;min-height:34px}
+.lm button.on{background:#fff;color:#1d4450}
+.lhero h2{position:absolute;left:16px;right:16px;bottom:8px;margin:0;font-size:31px;line-height:1.05;font-weight:800;text-wrap:balance}
+.lblk{background:#000;color:#fff;padding:10px 16px 18px}
+.lbtns{display:flex;gap:8px}
+.lbtns button{flex:0 0 124px;border:0;border-radius:10px;background:#2b2b2b;color:#fff;display:grid;justify-items:center;gap:4px;padding:10px 4px;font-size:12.5px;min-height:56px}
+.lblk p{margin:10px 0 0;display:flex;gap:8px;align-items:center}
+.lblk .ds{font-weight:700;font-size:16px;line-height:1.3;display:block}
+.lcards{background:#f2f4f4;padding:14px 14px 84px;display:grid;gap:12px}
+.lcard{background:#fff;border-radius:16px;overflow:hidden;border:0;padding:0;text-align:left;width:100%}
+.lcard .art{height:118px;position:relative}
+.lcard .art svg{display:block;width:100%;height:100%}
+.lcard .rk{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;border-radius:8px;padding:2px 9px;font-size:13px}
+.lcard .in{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.fab{position:absolute;right:14px;bottom:24px;z-index:4;border:0;background:#3b8ef0;color:#fff;font-weight:700;border-radius:999px;padding:12px 18px;display:flex;gap:6px;align-items:center;box-shadow:0 8px 20px rgba(59,142,240,.45);min-height:46px}
+.stw{height:100%;display:flex;flex-direction:column;padding:6px 14px 20px;position:relative;background:#000;color:#fff}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.bars i.on{background:#fff}
+.stop{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;font-weight:600}
+.stop button{border:0;background:none;color:#fff;min-width:40px;min-height:40px;display:grid;place-items:center}
+.slide{flex:1;border-radius:22px;margin-top:8px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;animation:fd .3s}
+.slide .bn{font-size:96px;font-weight:800;line-height:.9}
+.slide h3{font-size:31px;line-height:1.05;margin:0;text-wrap:balance}
+.slide p{margin:0;font-size:15px;opacity:.92}
+.slide .k{font-size:13px;font-weight:700;opacity:.85}
+.slide .tags{display:flex;flex-wrap:wrap;gap:6px}
+.slide .tags span{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.slide .sc{border-color:#fff;color:#fff;width:58px;height:58px;font-size:19px}
+.tapz{position:absolute;top:70px;bottom:80px;width:38%;border:0;background:none;z-index:2;cursor:pointer}
+.tapz.l{left:0}.tapz.r{right:0;width:62%}
+.whint{text-align:center;font-size:12px;opacity:.65;margin-top:8px}
+.bh .hi{display:flex;gap:14px;color:#2c3a38}
+.banner{background:var(--mint);border-radius:20px;padding:16px;margin-top:6px}
+.banner h3{font-size:25px;line-height:1.02;margin:8px 0 6px;color:#123f3b;font-weight:800}
+.banner p{margin:0;color:#2f4f4b}
+.badge{display:inline-flex;font-size:11px;font-weight:700;background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px}
+.feed{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f2}
+.feed p{margin:0;font-size:13px}.feed small{color:#6a7775}
+.qr{width:210px;height:210px;margin:12px auto;border-radius:22px;background:#0f1414;display:grid;place-items:center;position:relative}
+.qr::before,.qr::after{content:"";position:absolute;inset:14px;border:3px solid #7fe0cc;border-radius:16px;clip-path:polygon(0 0,30% 0,30% 6%,6% 6%,6% 30%,0 30%,0 70%,6% 70%,6% 94%,30% 94%,30% 100%,70% 100%,70% 94%,94% 94%,94% 70%,100% 70%,100% 30%,94% 30%,94% 6%,70% 6%,70% 0,100% 0,100% 100%,0 100%)}
+.qr .scanl{position:absolute;left:24px;right:24px;height:2px;background:#7fe0cc;box-shadow:0 0 12px #7fe0cc;animation:sc 2s ease-in-out infinite alternate;top:30px}
+@keyframes sc{to{top:178px}}
+.stamp{width:150px;height:150px;margin:8px auto;border-radius:50%;border:5px solid var(--teal);display:grid;place-items:center;text-align:center;color:var(--teal);transform:rotate(-12deg);font-weight:800;line-height:1.05;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px var(--teal)}
+.stamp b{font-size:30px;display:block}.stamp span{font-size:11px}
+.perk{display:flex;gap:10px;align-items:flex-start;background:#fff7f4;border:1px solid #ffd9cf;border-radius:14px;padding:11px 12px;margin-top:10px;text-align:left}
+.perk svg{color:var(--acc);margin-top:2px}
+.perk.t{background:#f3f7f6;border-color:#dce9e6}.perk.t svg{color:var(--teal)}
+.crow{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:11px 0;border-bottom:1px solid #f0f2f2;min-height:52px}
+.crow .ic{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--teal);display:grid;place-items:center;flex:none}
+.prog{background:#123f3b;color:#fff;border-radius:18px;padding:14px;margin-top:12px}
+.prog .tr{height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin:8px 0 4px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:#7fe0cc;border-radius:4px;transition:width .5s}
+.prog small{opacity:.85}
+.mv{font-size:11.5px;font-weight:800;width:34px;text-align:right}
+.up{color:#2f9a6c}.dn{color:#c8402a}.eq{color:#9aa5a3}
+.big3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cc{border:1.5px solid #dfe7e5;border-radius:16px;background:#fff;padding:14px 10px;display:grid;gap:4px;text-align:center;min-height:110px;align-content:center}
+.cc:hover{border-color:var(--teal)}
+.cc b{font-size:15px}.cc small{color:#6a7775}
+.wrap{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(160deg,#0f4a45 0%,#1d6f67 55%,#ff8a6a 130%);margin-top:8px}
+.wrap .k{font-size:12px;opacity:.85}
+.wrap h3{font-size:24px;margin:2px 0 12px;line-height:1.05}
+.wrap .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wrap .g div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px}
+.wrap .g b{display:block;font-size:22px}.wrap .g small{font-size:11.5px;opacity:.9}
+.wrap .wide{grid-column:1/-1}
+.bdg{display:flex;gap:10px;align-items:center;background:#fff;color:#172120;border-radius:14px;padding:10px;margin-top:10px}
+.bdg .m{width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--acc),#ffc15e,var(--acc));display:grid;place-items:center;color:#fff;flex:none}
+.sharer{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sharer .chip{flex:1;justify-content:center}
+@media (max-width:1080px){.stage{grid-template-columns:372px minmax(0,1fr);grid-template-areas:"phone steps" "phone why"}}
+@media (max-width:760px){
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"steps" "phone" "why";gap:18px}
+ .pw{position:static}
+ .steps ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scroll-snap-type:x proximity}
+ .steps li{flex:none;scroll-snap-align:start}
+ .steps button{white-space:nowrap;background:var(--card);border-color:var(--line)}
+ .steps .hint{display:none}
+ .launch{grid-template-columns:minmax(0,1fr)}
+ .phone{height:720px}
+}
+@media (max-width:400px){.phone{border-radius:40px;padding:8px}.scr{border-radius:33px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="in">
+  <p class="tag">WUCC × Beli · playable concept prototype</p>
+  <h1>Two ways Beli can grow through the groups students already have</h1>
+  <p class="lede">Circles turn clubs and friend groups into shared ranking networks. The Philly Study Spot Search turns one café pop-up into a citywide, student-made list. Everything inside the phone is tappable.</p>
+  <div class="ideas" role="tablist" aria-label="Choose an idea">
+   <button role="tab" id="t-circles" data-a="idea" data-v="circles">Circles</button>
+   <button role="tab" id="t-cafe" data-a="idea" data-v="cafe">Study café crawl</button>
+  </div>
+  <p class="disc">Illustrative proposed functionality, not existing Beli capabilities. An independent student consulting concept.</p>
+ </div>
+</header>
+
+<main class="band">
+ <p class="take" id="take"></p>
+ <div class="stage">
+  <nav class="steps" aria-label="Demo steps"><ol id="steps"></ol><p class="hint">Tap a step, or tap around inside the phone. Arrow keys work too.</p></nav>
+  <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
+  <aside class="why" id="why" aria-live="polite"></aside>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0"><div class="launch" id="launch"></div></section>
+
+<footer class="band" style="padding-top:0">
+ <p>Club, restaurant and café names are real; every score, ranking, member count, vote and person inside the phone is sample data for the demo. Not affiliated with or endorsed by Beli or the organizations shown.</p>
+ <p id="srcs"></p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sv=(p,w=18)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ic={
+ back:sv('<path d="M15 18l-6-6 6-6"/>',22),
+ x:sv('<path d="M18 6L6 18M6 6l12 12"/>',20),
+ search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+ plus:sv('<path d="M12 5v14M5 12h14"/>',20),
+ gear:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),
+ link:sv('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',15),
+ trophy:sv('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',15),
+ check:sv('<path d="M20 6L9 17l-5-5"/>',26),
+ shield:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',16),
+ lock:sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',14),
+ bell:sv('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',21),
+ cal:sv('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',21),
+ menu:sv('<path d="M4 6h16M4 12h16M4 18h16"/>',21),
+ feed:sv('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',21),
+ list:sv('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',21),
+ compass:sv('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',21),
+ user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',21),
+ store:sv('<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>',19),
+ users:sv('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',19),
+ circ:sv('<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',19),
+ cap:sv('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',19),
+ pin:sv('<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',19),
+ clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',22),
+ cup:sv('<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/>',20),
+ chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',20),
+ gift:sv('<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',18),
+ star:sv('<path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/>',20),
+ qr:sv('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4"/>',20),
+ share:sv('<path d="M12 3v13M7 8l5-5 5 5M5 13v7h14v-7"/>',20),
+ bmk:sv('<path d="M8 3h11v18l-5.5-4L8 21z"/><path d="M5 6v15"/>',20),
+ flag:sv('<path d="M5 21V4h11l-2 4 2 4H5"/>',18),
+ map:sv('<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',16),
+ lines:sv('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',16)
+};
+const COVERS=['linear-gradient(135deg,#24505c,#3f8f8a)','linear-gradient(135deg,#2a3768,#4b63b5)','linear-gradient(135deg,#a8452f,#ff8a6a)','linear-gradient(135deg,#4a3a7a,#c0619a)'];
+const AVC=['#d98b5f','#5f8fd9','#8a6fc4','#4fa88c','#c96a8a','#d9b35f'];
+const stack=(names)=>`<div class="stk">${names.map((n,i)=>`<span style="background:${AVC[i%6]}">${esc(n)}</span>`).join('')}</div>`;
+const ini=n=>n.split(/[\s']+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+
+const ORGS=[
+ {n:'Wharton Women',ab:'WW',m:186,col:'#b5577a',d:'Women in business at Wharton',sub:[['Wharton Women Exec Board',14],['Wharton Women First-Years',41],['WW Mentorship Pod 3',8]]},
+ {n:'Wharton Undergraduate Consulting Club',ab:'WUCC',m:94,col:'#2a3768',d:'Student consulting club running client projects',sub:[['WUCC x Beli team',6],['WUCC Project Leads',12],['WUCC New Members',27]]},
+ {n:"Penn Women's Swim/Dive",ab:'PWS',m:38,col:'#3f78c9',d:'Varsity swimming and diving',sub:[["Penn Women's Swim/Dive Freshmen",10],['Distance Lane',9]]},
+ {n:'Penn Appetit',ab:'PA',m:52,col:'#c9683f',d:"Penn's student food magazine",sub:[['Penn Appetit Editors',9],['Restaurant Review Desk',15]]},
+ {n:"Penn Men's Soccer",ab:'PMS',m:31,col:'#2f7d62',d:'Varsity soccer',sub:[["Penn Men's Soccer Seniors",8],['Away Trip Dinner Crew',12]]}];
+
+const S={
+ idea:'circles',screen:'search',tab:'wtt',stab:'Circles',req:[],org:1,
+ cname:'Penn Food Club',cdesc:'Dinners after Thursday meetings + weekend food crawls',campus:'Penn',priv:'link',cover:0,app:'iMessage',
+ sheet:null,toast:null,camp:'Penn',metric:'per',mm:null,
+ wtt:[
+  {n:'Kalaya',c:'Thai · Fishtown',k:9,w:['M','J','P'],mine:false},
+  {n:'Laser Wolf',c:'Israeli · Kensington',k:7,w:['L','A','J'],mine:false},
+  {n:'Mawn',c:'Cambodian · Bella Vista',k:6,w:['P','M'],mine:false},
+  {n:'Vernick Food & Drink',c:'New American · Rittenhouse',k:4,w:['A','L'],mine:false}],
+ pool:[['Friday Saturday Sunday','New American · Rittenhouse'],['Her Place Supper Club','French-Italian · Rittenhouse']],
+ vote:{'Kalaya':11,'Laser Wolf':8,'Mawn':5},voted:null,
+ reqs:[{n:'Sam W.',t:'Friend of Leo T.'},{n:'Chloe D.',t:'Penn · requested from campus search'}],
+ mem:[{n:'You',r:'Admin'},{n:'Maya R.',r:'Co-admin'},{n:'Jordan K.',r:''},{n:'Priya S.',r:''},{n:'Leo T.',r:''},{n:'Ana C.',r:''}],
+ groups:[['Thursday Dinner Crew',8],['Brunch Squad',11]],
+ mcount:42,
+ cj:false,my:{3:8.8,5:7.4,1:8.2},rf:null,chipc:{Outlets:2,'Close to campus':1},pricec:{'$':2,'$$':1},ws:0,lmode:'list'
+};
+const CR=[['Giuseppe & Sons','Italian-American',9.4,18],['Suraya','Lebanese',9.1,14],['Sampan','Asian fusion',8.8,22],['Pizzeria Beddia','Pizza',8.6,11],['Middle Child','Sandwiches',8.3,16]];
+const ML=[['Maya R.',214],['Jordan K.',187],['Priya S.',152],['Leo T.',131],['Ana C.',118]];
+const CAMPUS={
+ Penn:[{n:'__mine',m:42,a:34,r:163,u:71},{n:'Wharton Undergraduate Consulting Club',m:94,a:61,r:248,u:96},{n:'Wharton Women',m:186,a:88,r:301,u:118},{n:"Penn Women's Swim/Dive",m:38,a:33,r:142,u:47},{n:'Penn Appetit',m:52,a:47,r:290,u:131},{n:"Penn Men's Soccer",m:31,a:22,r:69,u:34}],
+ NYU:[{n:'Washington Sq Snack Squad',m:31,a:24,r:120,u:58},{n:'Stern Supper Club',m:46,a:29,r:101,u:61},{n:'Third Ave Dorm 7th Floor',m:14,a:13,r:66,u:27},{n:'NYU Film Society Eats',m:22,a:15,r:58,u:36},{n:'Village Run Club Brunch',m:27,a:17,r:52,u:31}],
+ Columbia:[{n:'Lion Bites',m:38,a:27,r:118,u:54},{n:'Morningside Munchers',m:19,a:16,r:71,u:35},{n:'East Campus Crew',m:11,a:10,r:44,u:21},{n:'CU Debate Dinners',m:24,a:15,r:57,u:33},{n:'Broadway Bagel Society',m:16,a:9,r:30,u:18}]};
+const METRICS=[
+ {id:'per',s:'Per active member',f:c=>c.r/c.a,fmt:c=>(c.r/c.a).toFixed(1),u:'per member',def:'Restaurants ranked this month ÷ members who ranked at least once'},
+ {id:'uniq',s:'Unique spots',f:c=>c.u,fmt:c=>c.u,u:'unique spots',def:'Different restaurants the Circle ranked this month'},
+ {id:'pct',s:'% active',f:c=>c.a/c.m,fmt:c=>Math.round(c.a/c.m*100)+'%',u:'active',def:'Members who ranked at least one spot this month ÷ all members'}];
+const CAFES=[
+ ['Board & Brew','Board game café · $$',8.9,248,3,['#3d6b5a','#a8c49a']],
+ ['KYN','Café · $$',8.6,176,1,['#7a5a3a','#d9b98a']],
+ ['The Ground','Café · $',8.7,159,2,['#5a4a6f','#c4a8d9']],
+ ['Capital One Café','Café · $ · Free Wi-Fi',9.0,302,0,['#24505c','#8fc7d0']],
+ ['Madis Coffee Roasters','Coffee roaster · $$',8.4,121,4,['#8a4a2f','#e8a07a']],
+ ['Blank Street','Coffee bar · $',8.2,267,-2,['#2f6b45','#9fd3a8']],
+ ['Saxbys','Café · $',7.9,214,-1,['#7a2f3a','#e09aa4']],
+ ['La Colombe','Coffee bar · $$',8.0,133,-3,['#3a3a3a','#b0b0b0']],
+ ['Elixr Coffee Roasters','Coffee roaster · $$',7.7,88,1,['#2f4f7a','#9ab8e0']],
+ ['Rival Bros Coffee','Coffee bar · $$',7.5,64,0,['#6b5a2f','#d9c78a']]
+].map((c,i)=>({id:i,n:c[0],h:c[1],s:c[2],c:c[3],mv:c[4],col:c[5]}));
+const TOP=[...CAFES].sort((a,b)=>b.s-a.s);
+const TAGS=['Free Wi-Fi','Outlets','Good seating','Quiet','Open late','Close to campus','Group-friendly'];
+const PRICES=['$','$$','$$$'];
+const PERSONA={'Free Wi-Fi':'The Bandwidth Seeker',Outlets:'The Outlet Hunter','Good seating':'The Comfy-Chair Scholar',Quiet:'The Silent Scholar','Open late':'The Night Owl','Close to campus':'The Five-Minute Commuter','Group-friendly':'The Study-Group Captain'};
+const PRICEL={'$':'Budget-friendly studier','$$':'Worth-it latte loyalist','$$$':'Treat-yourself studier'};
+const GOAL=8;
+
+const IDEAS={
+ circles:{
+  name:'Circles',take:'Beli Circles bring rankings to the groups students already eat with',
+  sub:'Private groups for clubs, teams, publications and friend groups, with smaller groups inside, a shared list, group votes and a campus leaderboard.',
+  steps:[
+   {t:'Find a Circle',sc:'search',d:'Search gets a third tab. Next to Restaurants and Members, students can now find the Circles at their school.',
+    how:['Search now has three tabs: Restaurants, Members and the new Circles','Clubs, teams and publications at your campus show up first','Every Circle is private, so you tap Request to join and an admin approves you','Tap a Circle to look inside, or start your own at the bottom'],
+    why:[{st:'64%',t:'of U.S. college students have taken part in at least one extra- or co-curricular activity.',s:'Inside Higher Ed survey'},{t:'Anyone can start a Circle, so the audience includes friend groups, dorm floors and teams as well as official clubs.',s:'WUCC campus research'}]},
+   {t:'Join a Circle and its groups',sc:'org',d:'Big Circles hold smaller groups inside them, like the WUCC x Beli team inside WUCC or the Exec Board inside Wharton Women.',
+    how:['Request to join the Circle, then any group inside it','Each group has its own want-to-try list, votes and rankings','Admins approve both, so lists stay private to the people in them','Tap other Circles in search to see their groups'],
+    why:[{t:'People naturally split their lives into purpose-specific groups instead of one big public network. Life360 is built around that idea.',s:'Life360 benchmark'},{t:'A 186-person club rarely eats together, but its exec board or freshman class does. Groups put the list where the dinners actually happen.',s:'WUCC user interviews, Oct 2026'}]},
+   {t:'Create a Circle',sc:'create',d:'Any Beli user can start a Circle in under a minute: a name, a description, an optional campus and who can join.',
+    how:['Pick a cover, name and short description','Tag a university (optional) so the Circle appears in campus search and leaderboards','The creator becomes the admin and can add co-admins and groups later'],
+    why:[{t:'Closed groups with controlled membership make students more comfortable sharing where they eat and how they rank it.',s:'Strava benchmark · WUCC user interviews, Oct 2026'}]},
+   {t:'Invite with one link',sc:'invite',d:'Sharing drafts the text for you, "Want to vote for dinner tonight?", followed by the Circle\'s link.',
+    how:['Pick GroupMe, WhatsApp, iMessage or Slack','Beli fills in the message, the link and a rich preview card','Tap the link in the chat to see what a friend without Beli sees'],
+    why:[{st:'2 of 3',t:'interviewees name club and org dinners as their main group meals worth logging.',s:'WUCC Beli kickoff call and user interviews, Oct 2026'},{t:'A question about tonight\'s dinner gets people to tap. A plain invite to join an app does not.',s:'WUCC analysis'}]},
+   {t:'Preview before downloading',sc:'web',d:'Friends without Beli open the link in their browser and can see what the group is planning, but they need the app to take part.',
+    how:['Non-users see the shared list and the live vote, view only','Tapping Vote or Want opens a prompt to join','Downloading Beli and joining the Circle unlocks everything'],
+    why:[{t:'Partiful lets anyone view an invite, but you have to RSVP to take part. Separating viewing from participating turns each invite into a sign-up moment.',s:'Partiful benchmark'},{t:'The shared plan itself becomes the acquisition channel: students join an activity their friends are already in, not "another app".',s:'WUCC analysis'}]},
+   {t:'Shared want-to-try',sc:'circle',tab:'wtt',d:'The Circle keeps one collective backlog of places the group wants to go, sorted by how much interest each one has.',
+    how:['Any member can add a restaurant','Tap Want to add your interest and push a spot up the list','The heat bar shows what the group is most excited about'],
+    why:[{t:'Planning group meals already happens in group chats, but suggestions get buried there. A shared list gives the group a reason to open Beli together.',s:'WUCC user interviews, Oct 2026'}]},
+   {t:'Vote on tonight\'s dinner',sc:'circle',tab:'vote',d:'A member turns the top of the list into a poll. The group votes and everyone sees what\'s winning.',
+    how:['Start a vote from the shared list','Members tap to vote and results update live','The winner becomes the group\'s dinner'],
+    why:[{t:'Every poll gives members a reason to come back before the meal and to rank the place after it.',s:'WUCC analysis'}]},
+   {t:'Circle rankings',sc:'circle',tab:'ranks',d:'Members\' own rankings roll up into one Circle leaderboard of the group\'s favorite spots.',
+    how:['Beli combines members\' individual rankings into a group score','The list updates as members discover and rank new places','A members board shows who\'s logging the most this month'],
+    why:[{st:'3×',t:'more activities logged by Strava club members than by non-members.',s:'GearJunkie on Strava Year in Sport'},{t:'This builds on what Beli users already do most, which is ranking, and gives every ranking a second audience.',s:'WUCC analysis'}]},
+   {t:'Campus competition',sc:'campus',d:'Circles tagged to a school compete on a campus leaderboard that resets monthly. Switch campuses and scoring methods in the phone.',
+    how:['Per active member: restaurants ranked this month ÷ members who ranked at least once','Unique spots: how many different restaurants the Circle ranked','% active: members who ranked at least one spot this month ÷ all members','All three are normalized so a 186-person club can\'t win on size alone'],
+    why:[{st:'795K+',t:'undergrads in NIC fraternities and NPC sororities across 800+ campuses, all ready-made Circles.',s:'North American Interfraternity Conference · Alpha Chi Omega on NPC'},{t:'Strava\'s club leaderboards make individual activity visible as group progress, which gives members a reason to return and compare.',s:'Strava benchmark'},{t:'Public boards show only Circle totals. Individual members\' rankings never leave their Circle.',s:'Product principle'}]},
+   {t:'Admin tools',sc:'admin',d:'Admins manage the Circle the way Strava club owners do, plus the groups inside it.',
+    how:['Approve or decline join requests','Promote co-admins, step down or remove members','Create groups inside the Circle','Edit the name, cover and who can join'],
+    why:[{t:'Strava admins can approve requests, promote admins, remove members and edit club details. That proven model keeps groups trusted and private.',s:'Strava benchmark'}]}
+  ],
+  launch:{h:'Launch plan and pilot KPIs',c:[
+   ['Seed through clubs',['Recruit club presidents and social chairs to create the first Circles','Prioritize orgs with active group chats and many freshmen and sophomores','Expand into friend groups and other campus communities']],
+   ['Spread through existing chats',['Give each creator a unique invite link','Leaders share it in GroupMe, WhatsApp and Slack','Non-users preview first, with upcoming group dinners as the reason to join']],
+   ['Pilot and KPIs',['Pilot: 10 to 15 Penn clubs and chapters that already eat together weekly','Adoption: share of members who join within two weeks; new sign-ups per Circle','Engagement: weekly logs for Circle members vs. students outside a Circle']]]}
+ },
+ cafe:{
+  name:'Study café crawl',take:'The Philly Study Spot Search lets students build a new Beli list together',
+  sub:'A two-week challenge that turns one café pop-up into lasting engagement, a student-made Top 10 list and a shareable Wrapped.',
+  steps:[
+   {t:'Spot the challenge',sc:'home',d:'The Search appears as a featured card on Beli\'s home screen for every Philly student.',
+    how:['One tap from the home screen into the challenge','Runs for two weeks, open to all Philly students','Students who aren\'t on Beli yet arrive through café QR codes (next step)'],
+    why:[{t:'Once built, the challenge and its Wrapped recap can be reused in any city at low marginal cost.',s:'Spotify Wrapped scalability'}]},
+   {t:'Join at the pop-up',sc:'popup',d:'Launch day is a Wednesday pop-up, 1 to 4 PM, at a partner café. Scan the QR code, join and get stamped.',
+    how:['Free drinks for the first 50 users, but nobody knows if they made the cut, which adds scarcity','A Beli ambassador checks people in and stamps the hands of anyone who has downloaded and joined','A stamp unlocks free stickers and merch while supplies last. QR codes stay up at the café for the full two weeks'],
+    why:[{t:'Pop-ups deliver faster results with less long-term oversight than ambassador programs.',s:'Growth case studies'},{t:'Disposable income was a leading factor in Beli usage. Cafés lower that barrier, since a coffee costs far less than a dinner.',s:'Qualitative campus factors analysis'}]},
+   {t:'Challenge hub',sc:'challenge',d:'One page shows the mission, your progress toward a badge and the time left.',
+    how:['Rank study spots: visit and rank cafés over two weeks','See the competition: follow which spots are climbing','Be part of the results: help write Philly\'s Top 10'],
+    why:[{t:'A visible goal and a deadline give students a reason to come back several times in two weeks, not just once.',s:'WUCC analysis'}]},
+   {t:'Rank Board & Brew',sc:'rank',d:'Example: a student ranks Board & Brew. They tag what it\'s good for and its price, give a verdict, then compare it with a café they already ranked.',
+    how:['Tag it: Free Wi-Fi, Outlets, Good seating, Quiet, Open late, Close to campus, Group-friendly','Price: $, $$ or $$$','Beli\'s usual verdict and head-to-head comparison set the score','Rank 8 or more cafés to earn an in-app badge'],
+    why:[{st:'58.3%',t:'of Penn students ranked study space as the most important quality in a café.',s:'WUCC primary data'},{t:'The tags also power the Top 10 list and each student\'s Wrapped, so the data does double duty.',s:'WUCC analysis'}]},
+   {t:'Live standings',sc:'live',d:'Live standings show which cafés are gaining ground and what friends are ranking.',
+    how:['Hourly standings with movement arrows','A friend activity feed keeps the race social','Your rankings feed straight into the citywide list'],
+    why:[{t:'Seeing a café climb, or a friend\'s pick overtake yours, creates FOMO and another reason to rank.',s:'WUCC analysis'}]},
+   {t:'The Top 10 list',sc:'reveal',d:'When the two weeks end, the results publish as a regular Beli list, like Beli\'s existing "Top 10" neighborhood lists, with bookmark, share and map view.',
+    how:['"Top 10 Study Cafés in Philly", ranked by students','Bookmark all ten or share the list','Shows how many of the ten you\'ve been to'],
+    why:[{t:'Students and cafés both share the results, which spreads Beli without paid acquisition.',s:'Organic distribution'},{st:'~90%',t:'of one Think Coffee\'s customers were NYU students, according to staff estimates. Café-dense campuses are natural next cities.',s:'Qualitative campus factors analysis'}]},
+   {t:'Cafés Wrapped',sc:'wrapped',d:'Every participant gets a personal, story-style recap built from their own rankings and tags. Tap through it in the phone.',
+    how:['Cafés ranked, your #1 study spot and its tags','Your study persona, based on the tags you used most','Your price point, your badge, and buttons to share to IG Story or Messages'],
+    why:[{t:'A personal recap made to be shared turns every participant into a distribution channel at almost no extra cost.',s:'Spotify Wrapped scalability'}]}
+  ],
+  launch:{h:'V-0 launch: Philly café crawl',c:[
+   ['Timing',['Two weeks, starting right after Penn\'s spring break','Wednesday launch pop-up, 1:00 to 4:00 PM','Depends on signing café partners']],
+   ['On site',['Ambassador checks people in and stamps hands','First 50 get free drinks, and nobody knows if they made it','Stamp unlocks stickers and merch while supplies last']],
+   ['Why it scales',['Low marginal cost: the challenge and Wrapped are reusable across cities','In-café QR codes reduce the need for campus staffing','Students and cafés share the results for free']]]}
+ }
+};
+const SRC='Sources from the team\'s slides: WUCC Beli kickoff call and user interviews (Oct 2026); WUCC primary data; North American Interfraternity Conference; Alpha Chi Omega on NPC; GearJunkie on Strava Year in Sport; Inside Higher Ed survey; qualitative campus factors analysis; growth case studies; Spotify Wrapped scalability. Benchmarks: Strava, Life360, Partiful.';
+
+let lastStep=0;
+function curStep(){
+ const st=IDEAS[S.idea].steps;
+ let i=st.findIndex(s=>s.sc===S.screen&&(!s.tab||s.tab===S.tab));
+ if(i<0)i=st.findIndex(s=>s.sc===S.screen);
+ if(i>=0)lastStep=i;
+ return lastStep;
+}
+const slug=()=>(S.cname||'circle').toLowerCase().replace(/[^a-z0-9]+/g,'')||'circle';
+const cn=()=>esc(S.cname||'Your Circle');
+function campusList(c){return CAMPUS[c].map(x=>x.n==='__mine'?{...x,n:S.cname||'Your Circle',me:true,m:S.mcount}:x)}
+function myRank(){if(S.campus!=='Penn')return null;const m=METRICS[0];const l=campusList('Penn').sort((a,b)=>m.f(b)-m.f(a));return l.findIndex(x=>x.me)+1}
+const reqBtn=(name,cls='')=>{const r=S.req.includes(name);return `<button class="pill rq ${r?'ghost':''} ${cls}" data-a="req" data-v="${esc(name)}">${r?'Requested':'Request to join'}</button>`};
+function latte(a,b,id,lap=true){return `<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="120" fill="url(#g${id})"/>${lap?'<g transform="rotate(-14 40 96)"><rect x="-14" y="64" width="92" height="62" rx="6" fill="#d9dde0"/><rect x="-8" y="70" width="80" height="50" rx="3" fill="#25323a"/><path d="M2 84h40M2 92h28" stroke="#5d7a86" stroke-width="3" stroke-linecap="round"/></g>':''}<circle cx="128" cy="58" r="44" fill="#000" opacity=".12"/><circle cx="124" cy="54" r="44" fill="#f4efe8"/><circle cx="124" cy="54" r="32" fill="#fff"/><circle cx="124" cy="54" r="26" fill="#9a6237"/><path d="M124 69c-10-7-16-12-16-19a7.5 7.5 0 0 1 16-3 7.5 7.5 0 0 1 16 3c0 7-6 12-16 19z" fill="#f3e3cc"/><path d="M164 42a10 10 0 0 1 0 22" stroke="#f4efe8" stroke-width="7" fill="none"/></svg>`}
+
+/* ---------- screens ---------- */
+const SC={};
+SC.search=()=>{
+ const tabs=[['Restaurants',ic.store],['Members',ic.users],['Circles',ic.circ]];
+ let body='';
+ const circ=S.stab==='Circles';
+ const inputs=`<div class="bin dark">${ic.search}<span class="cur" style="margin:0 -4px 0 0"></span><span class="mut">${circ?'Search clubs, teams, friend groups':S.stab==='Members'?'Search members':'Search restaurant, cuisine, occasion'}</span></div>`+
+  (circ?`<div class="bin dark">${ic.cap}<span>University of Pennsylvania</span></div>`:S.stab==='Restaurants'?`<div class="bin dark">${ic.pin}<span>Current Location</span></div>`:'');
+ if(circ){
+  body=(S.made?`<div class="sec"><b>Your Circles</b></div><div class="row me"><div class="av sq" style="background:${COVERS[S.cover]}">${esc(ini(S.cname||'Y')||'C')}</div><div class="rt"><b>${cn()}</b><small>${esc(S.campus==='None'?'No campus':S.campus)} · ${S.mcount} members · Admin</small></div><button class="pill rq" data-a="go" data-v="circle">Open</button></div>`:'')+
+  `<div class="sec"><b>Popular at Penn</b><small>${ORGS.length} Circles</small></div>`+
+  ORGS.map((o,i)=>`<div class="row"><button class="av sq" style="background:${o.col};border:0;font-size:${o.ab.length>2?11:13}px" data-a="org" data-v="${i}" aria-label="Open ${esc(o.n)}">${o.ab}</button><button class="rt" style="border:0;background:none;text-align:left;padding:0" data-a="org" data-v="${i}"><b>${esc(o.n)}</b><small>Penn · ${o.m} members · ${o.sub.length} groups</small></button>${reqBtn(o.n)}</div>`).join('')+
+  `<button class="createc" data-a="go" data-v="create"><span class="av">${ic.plus}</span><span><b>Start a Circle</b><small>For your club, team, floor or friend group</small></span></button>`;
+ }else if(S.stab==='Restaurants'){
+  body=`<div class="chips" style="flex-wrap:nowrap;overflow:hidden"><span class="chip f">Explore</span><span class="chip f">Reserve now</span><span class="chip f">Order</span><span class="chip f">Recs</span></div><div class="sec"><b>Recents</b></div>`+
+  [['Kalaya','Fishtown, Philadelphia'],['Laser Wolf','Kensington, Philadelphia'],['Suraya','Fishtown, Philadelphia'],['Giuseppe & Sons','Center City, Philadelphia']].map(r=>`<div class="row"><span class="clk">${ic.clock}</span><div class="rt"><b>${esc(r[0])}</b><small>${r[1]}</small></div><span class="clk">${ic.x}</span></div>`).join('');
+ }else{
+  body=[['Penny L.','Penn \'27 · 312 ranked'],['Penelope G.','Penn \'28 · 88 ranked']].map((m,i)=>`<div class="row"><div class="av" style="background:${AVC[i]}">${m[0][0]}</div><div class="rt"><b>${m[0]}</b><small>${m[1]}</small></div><button class="pill ghost rq">Follow</button></div>`).join('');
+ }
+ return `<div class="bh2"><span class="wm">beli</span><button class="xb" data-a="toast" data-v="Closes search (demo)" aria-label="Close">${ic.x}</button></div>
+ <div class="itabs">${tabs.map(t=>`<button data-a="stab" data-v="${t[0]}" class="${S.stab===t[0]?'on':''}">${t[1]}${t[0]}${t[0]==='Circles'?'<i class="new">New</i>':''}</button>`).join('')}</div>
+ <div class="pad">${inputs}${body}</div>`;
+};
+SC.org=()=>{
+ const o=ORGS[S.org],inC=S.req.includes(o.n);
+ return `<div class="chdr" style="background:${o.col}"><div class="chtop"><button data-a="go" data-v="search" aria-label="Back">${ic.back}</button><button data-a="toast" data-v="Share sheet (demo)" aria-label="Share">${ic.share}</button></div>
+ <h3>${esc(o.n)}</h3><span>Circle · Penn · ${o.m} members · ${o.sub.length} groups</span><p style="margin:6px 0 0;font-size:13px;opacity:.92">${esc(o.d)}</p>
+ <div class="chact">${inC?`<button class="pill w2" data-a="req" data-v="${esc(o.n)}">Requested · pending admin</button>`:`<button class="pill w" data-a="req" data-v="${esc(o.n)}">Request to join</button>`}</div></div>
+ <div class="pad"><div class="sec"><b>Groups in this Circle</b><small>${o.sub.length}</small></div>
+ <p class="mut" style="margin:0;font-size:12.5px">Smaller private groups, each with its own want-to-try list, votes and rankings.</p>
+ ${o.sub.map((g,i)=>`<div class="grp"><div class="av sq" style="background:${AVC[(i+S.org)%6]};width:34px;height:34px;font-size:12px">${esc(ini(g[0])||g[0][0])}</div><div class="rt"><b>${esc(g[0])}</b><small>${g[1]} members · Private</small></div>${reqBtn(g[0])}</div>`).join('')}
+ <div class="sec"><b>On the Circle's list</b><small>members only</small></div>
+ <div class="lockd"><span>Kalaya</span><span>Laser Wolf</span><span>Suraya</span><span>+ 14 more</span></div>
+ <p class="note">${ic.lock}<span>Lists, votes and rankings unlock once an admin approves you. Other Circles in search have their own groups.</span></p></div>`;
+};
+SC.create=()=>`<div class="nav"><button data-a="go" data-v="search">Cancel</button><b>New Circle</b><span></span></div>
+ <div class="pad">
+ <div class="cover" id="cov" style="background:${COVERS[S.cover]}">${cn()}</div>
+ <div class="sw">${COVERS.map((c,i)=>`<button data-a="cover" data-v="${i}" style="background:${c}" class="${S.cover==i?'on':''}" aria-label="Cover ${i+1}"></button>`).join('')}</div>
+ <label class="fl">Name<input data-f="cname" value="${cn()}" maxlength="34" autocomplete="off"></label>
+ <label class="fl">Description<textarea data-f="cdesc" rows="2" maxlength="90">${esc(S.cdesc)}</textarea></label>
+ <label class="fl">Campus <em>optional, adds you to campus search and leaderboards</em><select data-f="campus">${['None','Penn','NYU','Columbia'].map(c=>`<option ${S.campus===c?'selected':''}>${c}</option>`).join('')}</select></label>
+ <div class="fl">Who can join</div>
+ <div class="opts">${[['link','Invite link only','Members join from a link you share'],['req','Link + requests','Students at your campus can also request to join']].map(o=>`<button class="opt2 ${S.priv===o[0]?'on':''}" data-a="priv" data-v="${o[0]}"><span class="rd"></span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>
+ <p class="note">${ic.shield}<span>You'll be the admin. Add co-admins and groups anytime. Only members see your rankings and lists.</span></p>
+ <button class="cta" data-a="make">Create Circle</button></div>`;
+const APPS=[['GroupMe','#00aff0','#00aff0','#fff','Penn Food Club'],['WhatsApp','#25d366','#d9fdd3','#111','Penn Food Club'],['iMessage','#34c759','#0a84ff','#fff','Penn Food Club'],['Slack','#4a154b','#4a154b','#fff','#food-club']];
+SC.invite=()=>{const a=APPS.find(x=>x[0]===S.app)||APPS[2];const url=`beliapp.com/c/${slug()}`;
+ return `<div class="nav"><button data-a="go" data-v="create" aria-label="Back">${ic.back}</button><b>Invite</b><button data-a="go" data-v="circle">Done</button></div>
+ <div class="pad center"><div class="okc" style="width:48px;height:48px">${ic.check}</div><h3>${cn()} is live</h3><p class="mut" style="margin:0">Share one link to bring the group in.</p>
+ <div class="linkbox"><span>${url}</span><button class="pill sm" data-a="toast" data-v="Link copied (demo)">Copy</button></div>
+ <div class="lbl" style="text-align:left">Share to the group chat</div>
+ <div class="apps">${APPS.map(x=>`<button data-a="share" data-v="${x[0]}" class="${S.app===x[0]?'on':''}"><span class="appi" style="background:${x[1]}">${x[0][0]}</span>${x[0]}</button>`).join('')}</div>
+ <div class="drafted">${ic.check.replace('width="26" height="26"','width="14" height="14"')} Beli drafted this message for you</div>
+ <div class="ims"><div class="ih"><div class="av" style="background:${COVERS[S.cover]}">PF</div><b>${esc(a[4]===('Penn Food Club')?(S.cname||'Your Circle'):a[4])}</b><span class="mut">${a[0]} · 42 people</span></div>
+ <div class="bub me" style="background:${a[2]};color:${a[3]}">Want to vote for dinner tonight?</div>
+ <div class="bub me" style="background:${a[2]};color:${a[3]}">Vote on Beli: <a data-a="go" data-v="web">${url}</a></div>
+ <button class="lpc" data-a="go" data-v="web"><div class="c" style="background:${COVERS[S.cover]}">${cn()}</div><div class="t"><b>Vote for tonight's dinner on Beli</b><small>Kalaya, Laser Wolf or Mawn? 24 votes so far</small></div></button>
+ <div class="dl">Delivered</div>
+ <div class="who2">Jordan K.</div><div class="bub them">omw to vote, kalaya pls</div></div>
+ <button class="cta sec" data-a="go" data-v="web">Tap the link as a friend without Beli →</button></div>`};
+function pollRows(gate){
+ const tot=Object.values(S.vote).reduce((a,b)=>a+b,0);const mx=Math.max(...Object.values(S.vote));
+ return Object.entries(S.vote).map(([n,v])=>{const p=Math.round(v/tot*100);return `<button class="opt ${S.voted===n?'on':''}" data-a="${gate?'gate':'vote'}" data-v="${esc(n)}"><span class="bar" style="width:${p}%"></span><span class="ol">${esc(n)}${v===mx?'<em>Leading</em>':''}</span><span class="op">${p}%</span></button>`}).join('');
+}
+const votes=()=>Object.values(S.vote).reduce((a,b)=>a+b,0);
+SC.web=()=>`<div class="url">${ic.lock} beliapp.com/c/${slug()}</div>
+ <div class="chdr" style="background:${COVERS[S.cover]}"><small>Maya R. invited you</small><h3>${cn()}</h3><span>Circle · ${S.mcount} members${S.campus!=='None'?' · '+esc(S.campus):''}</span></div>
+ <div class="pad"><div class="sec"><b>Tonight's dinner vote</b><small>${votes()} voted</small></div>${pollRows(true)}
+ <div class="sec"><b>Want to try</b><small>${S.wtt.length} spots</small></div>
+ ${S.wtt.slice(0,4).map(w=>`<div class="row"><div class="rt"><b>${esc(w.n)}</b><small>${esc(w.c)} · ${w.k} want this</small></div><button class="heart" data-a="gate">Want</button></div>`).join('')}</div>`;
+SC.circle=()=>{
+ const rk=myRank();
+ let b='';
+ if(S.tab==='wtt'){
+  const l=[...S.wtt].map((w,i)=>({...w,i})).sort((a,b)=>b.k-a.k);const mx=l[0].k;
+  b=`<div class="sec"><b>Shared want-to-try</b><button class="pill sm" data-a="add">+ Add</button></div>`+
+  l.map(w=>`<div class="row"><div class="rt"><b>${esc(w.n)}</b><small>${esc(w.c)}</small><div class="heat"><i style="width:${w.k/mx*100}%"></i></div></div><div class="who">${stack(w.w.slice(0,3))}<small>${w.k} want</small></div><button class="heart ${w.mine?'on':''}" data-a="want" data-v="${w.i}">${w.mine?'Wanted':'Want'}</button></div>`).join('')+
+  `<button class="cta sec" data-a="tab" data-v="vote">Start a vote from the top 3</button>`;
+ }else if(S.tab==='vote'){
+  b=`<div class="pollh"><b>Tonight's dinner</b><small>${votes()} of ${S.mcount} voted · closes 5 PM</small></div>${pollRows(false)}
+  <p class="note">${S.voted?ic.check.replace('width="26" height="26"','width="16" height="16"')+`<span>You voted for ${esc(S.voted)}. Tap another spot to change your vote.</span>`:ic.users+'<span>Tap a spot to vote. Votes are visible to members of the Circle.</span>'}</p>`;
+ }else{
+  b=`<div class="sec"><b>Our top spots</b><small>from members' rankings</small></div>`+
+  CR.map((r,i)=>`<div class="row"><span class="num ${i<3?'g':''}">${i+1}</span><div class="rt"><b>${esc(r[0])}</b><small>${r[1]} · ${r[3]} members ranked</small></div><span class="sc">${r[2]}</span></div>`).join('')+
+  `<div class="sec"><b>Most ranked this month</b><small>members</small></div>`+
+  ML.map((m,i)=>`<div class="row"><span class="num">${i+1}</span><div class="av" style="background:${AVC[i]};width:30px;height:30px;font-size:12px">${m[0][0]}</div><div class="rt"><b>${m[0]}</b></div><small class="mut">${m[1]} ranked</small></div>`).join('');
+ }
+ return `<div class="chdr" style="background:${COVERS[S.cover]}"><div class="chtop"><button data-a="go" data-v="search" aria-label="Back">${ic.back}</button><button data-a="go" data-v="admin" aria-label="Manage Circle">${ic.gear}</button></div>
+ <h3>${cn()}</h3><span>Circle · ${S.mcount} members · ${S.groups.length} groups${S.campus!=='None'?' · '+esc(S.campus):''}</span>
+ <div class="chact"><button class="pill w" data-a="go" data-v="invite">${ic.link} Invite</button>${rk?`<button class="pill w2" data-a="go" data-v="campus">${ic.trophy} #${rk} on campus this month</button>`:`<button class="pill w2" data-a="go" data-v="campus">${ic.trophy} Campus boards</button>`}</div></div>
+ <div class="segt" style="margin-top:0">${[['wtt','Want to try'],['vote','Vote'],['ranks','Rankings']].map(t=>`<button data-a="tab" data-v="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+ <div class="pad" style="padding-top:4px">${b}</div>`;
+};
+SC.campus=()=>{
+ const m=METRICS.find(x=>x.id===S.metric);
+ const l=campusList(S.camp).sort((a,b)=>m.f(b)-m.f(a));
+ return `<div class="nav"><button data-a="go" data-v="circle" aria-label="Back">${ic.back}</button><b>Campus leaderboard</b><span></span></div>
+ <div class="pad"><div class="chips">${['Penn','NYU','Columbia'].map(c=>`<button data-a="camp" data-v="${c}" class="chip ${S.camp===c?'on':''}">${c}</button>`).join('')}</div>
+ <div class="month"><b>November standings</b><small>Resets in 9 days</small></div>
+ <div class="lbl">Rank Circles by</div>
+ <div class="segm">${METRICS.map(x=>`<button data-a="metric" data-v="${x.id}" class="${S.metric===x.id?'on':''}">${x.s}</button>`).join('')}</div>
+ <p class="mut" style="font-size:12px;margin:6px 2px 0">${esc(m.def)}</p>
+ <div style="margin-top:4px">${l.map((c,i)=>`<div class="row ${c.me?'me':''}"><span class="num ${i<3?'g':''}">${i+1}</span><div class="rt"><b>${esc(c.n)}${c.me?' <span class="role">You</span>':''}</b><small>${c.m} members · ${c.a} active</small></div><div class="val">${m.fmt(c)}<small>${m.u}</small></div></div>`).join('')}</div>
+ <p class="note">${ic.shield}<span>Only Circle totals are public. Members' individual rankings stay inside their Circle.</span></p></div>`;
+};
+SC.admin=()=>`<div class="nav"><button data-a="go" data-v="circle" aria-label="Back">${ic.back}</button><b>Manage Circle</b><span></span></div>
+ <div class="pad">
+ <div class="sec"><b>Join requests</b><small>${S.reqs.length}</small></div>
+ ${S.reqs.length?S.reqs.map((r,i)=>`<div class="row"><div class="av" style="background:${AVC[i+3]}">${r.n[0]}</div><div class="rt"><b>${esc(r.n)}</b><small>${esc(r.t)}</small></div><button class="pill sm" data-a="appr" data-v="${i}">Approve</button><button class="pill sm ghost" data-a="decl" data-v="${i}">Decline</button></div>`).join(''):'<p class="mut" style="margin:6px 0">No pending requests.</p>'}
+ <div class="sec"><b>Groups</b><button class="pill sm" data-a="newgrp">+ New group</button></div>
+ ${S.groups.map((g,i)=>`<div class="row"><div class="av sq" style="background:${AVC[(i+2)%6]};width:34px;height:34px;font-size:12px">${esc(ini(g[0]))}</div><div class="rt"><b>${esc(g[0])}</b><small>${g[1]} members · Private</small></div></div>`).join('')}
+ <div class="sec"><b>Members</b><small>${S.mcount}</small></div>
+ ${S.mem.map((m,i)=>`<div class="row" style="${S.mm===i?'border:0':''}"><div class="av" style="background:${i?AVC[i%6]:'#24505c'}">${m.n[0]}</div><div class="rt"><b>${esc(m.n)}${m.r?`<span class="role">${m.r}</span>`:''}</b></div><button class="more" data-a="mm" data-v="${i}" aria-label="Options for ${esc(m.n)}">···</button></div>
+ ${S.mm===i?`<div class="acts">${i===0?`<button class="pill sm ghost" data-a="toast" data-v="Add another admin before stepping down">Step down as admin</button>`:`<button class="pill sm" data-a="role" data-v="${i}">${m.r?'Revoke admin':'Make co-admin'}</button><button class="pill sm ghost" data-a="rm" data-v="${i}">Remove from Circle</button>`}</div>`:''}`).join('')}
+ <div class="sec"><b>Circle settings</b></div>
+ <button class="setr" data-a="go" data-v="create">Name & description <span>${cn()}</span></button>
+ <button class="setr" data-a="cover" data-v="${(S.cover+1)%COVERS.length}">Cover photo <span>Change</span></button>
+ <button class="setr" data-a="priv" data-v="${S.priv==='link'?'req':'link'}">Who can join <span>${S.priv==='link'?'Invite link only':'Link + requests'}</span></button>
+ <button class="danger" data-a="toast" data-v="Deleting is disabled in this demo">Delete Circle</button></div>`;
+
+/* cafe */
+const ranked=()=>Object.keys(S.my).length;
+const illo=`<svg viewBox="0 0 120 80" width="112" height="74" aria-hidden="true"><rect x="52" y="34" width="56" height="34" rx="4" fill="#fff" stroke="#14353f" stroke-width="3"/><path d="M44 70h72" stroke="#14353f" stroke-width="3" stroke-linecap="round"/><path d="M62 46h30M62 54h22" stroke="#7fb8c4" stroke-width="3" stroke-linecap="round"/><path d="M14 36h30v22a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#24505c"/><path d="M44 42h4a6 6 0 0 1 0 12h-4" fill="none" stroke="#24505c" stroke-width="3"/><path d="M22 28c0-5 5-5 5-10M32 28c0-5 5-5 5-10" fill="none" stroke="#14353f" stroke-width="2.5" stroke-linecap="round"/><path d="M8 14l5 4M10 26l6 0M98 12l-4 6M108 20l-6 2" stroke="#ff6a4d" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+SC.home=()=>`<div class="bh"><span class="wm">beli</span><span class="hi">${ic.cal}${ic.bell}${ic.menu}</span></div>
+ <div class="pad" style="padding-top:2px"><div class="bin">${ic.search}<span>Search a restaurant, member, etc.</span></div>
+ <div class="chips"><span class="chip f">Reserve now</span><span class="chip f">Order</span><span class="chip f">Recs nearby</span></div>
+ <div class="banner"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="badge">Beli campus challenge</span>${illo}</div>
+ <h3>The Philly Study Spot Search</h3><p>We're on a mission to find Philly's best study spot. Want to join the search?</p>
+ <button class="cta" data-a="go" data-v="${S.cj?'challenge':'popup'}">${S.cj?'Open the challenge':'Join the Search'} →</button></div>
+ <div class="sec"><b>Friends are searching</b></div>
+ ${[['Priya S.','ranked Board & Brew','9.0','12m'],['Leo T.','ranked The Ground','8.7','40m'],['Ana C.','joined the Study Spot Search','','1h']].map((f,i)=>`<div class="feed"><div class="av" style="background:${AVC[i+2]}">${f[0][0]}</div><div class="rt"><p><b>${f[0]}</b> ${esc(f[1])}</p><small>${f[3]} ago</small></div>${f[2]?`<span class="sc">${f[2]}</span>`:''}</div>`).join('')}</div>`;
+SC.popup=()=>S.cj?`<div class="nav"><button data-a="go" data-v="home" aria-label="Back">${ic.back}</button><b>Pop-up check-in</b><span></span></div>
+ <div class="pad center"><h3 style="margin:6px 0 0">You're in the Search</h3><p class="mut" style="margin:2px 0">Show this screen to the Beli ambassador</p>
+ <div class="stamp"><div><span>Philly study</span><b style="font-family:'DM Serif Display',serif;font-weight:400">beli</b><span>spot search</span></div></div>
+ <div class="perk">${ic.cup}<span><b>Free drinks for the first 50</b><br><small class="mut">Find out at the counter if you made it.</small></span></div>
+ <div class="perk t">${ic.gift}<span><b>Stamped? Grab free stickers & merch</b><br><small class="mut">While supplies last</small></span></div>
+ <button class="cta" data-a="go" data-v="challenge">Go to the challenge →</button></div>`
+ :`<div class="nav"><button data-a="go" data-v="home" aria-label="Back">${ic.back}</button><b>Scan to join</b><span></span></div>
+ <div class="pad center"><span class="badge">Partner café pop-up · Wed 1–4 PM</span>
+ <div class="qr"><svg width="120" height="120" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><g fill="#fff">${[[0,0],[4,0],[0,4]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="3" height="3"/><rect x="${r[0]+.5}" y="${r[1]+.5}" width="2" height="2" fill="#0f1414"/><rect x="${r[0]+1}" y="${r[1]+1}" width="1" height="1"/>`).join('')}<rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/></g></svg><span class="scanl"></span></div>
+ <p class="mut" style="margin:0">Point your camera at the QR code on the table. New to Beli? It opens the download with the challenge ready to join.</p>
+ <button class="cta" data-a="scan">${ic.qr} Simulate scan</button>
+ <p class="note" style="text-align:left">${ic.qr}<span>QR codes stay up at partner cafés for the full two weeks, so late joiners can still get in.</span></p></div>`;
+SC.challenge=()=>{const r=ranked();return `<div class="nav"><button data-a="go" data-v="home" aria-label="Back">${ic.back}</button><b></b><button data-a="toast" data-v="Share sheet (demo)">Share</button></div>
+ <div class="pad"><span class="badge">Beli campus challenge</span><h3 style="font-size:26px;line-height:1.05;margin:8px 0 4px">The Philly Study Spot Search</h3><p class="mut" style="margin:0">Help us discover the best study cafés in Philadelphia, ranked by students.</p>
+ <div class="prog"><b>${Math.min(r,GOAL)} of ${GOAL} cafés ranked</b><div class="tr"><i style="width:${Math.min(r/GOAL,1)*100}%"></i></div><small>${r>=GOAL?'Badge unlocked: Study Spot Scout':`Rank ${GOAL-r} more to earn the Study Spot Scout badge`} · 12 days left</small></div>
+ ${[['rank',ic.cup,'Rank study spots','Visit and rank cafés over the next 2 weeks'],['live',ic.users,'See the competition','Follow which spots are climbing the rankings'],['reveal',ic.chart,'Be part of the results',"Help create Philly's Top 10 Study Spots"]].map(x=>`<button class="crow" data-a="go" data-v="${x[0]}"><span class="ic">${x[1]}</span><span class="rt"><b>${x[2]}</b><small>${x[3]}</small></span>›</button>`).join('')}
+ <button class="cta" data-a="go" data-v="rank">Rank a café</button><p class="mut center" style="font-size:12px;margin:8px 0 0">Two weeks · Open to all Philly students</p></div>`};
+SC.rank=()=>{const mine=CAFES.filter(c=>S.my[c.id]!=null),rest=CAFES.filter(c=>S.my[c.id]==null);
+ return `<div class="nav"><button data-a="go" data-v="challenge" aria-label="Back">${ic.back}</button><b>Rank study spots</b><span></span></div>
+ <div class="pad"><div class="prog" style="margin-top:0"><b>${Math.min(ranked(),GOAL)} of ${GOAL} for your badge</b><div class="tr"><i style="width:${Math.min(ranked()/GOAL,1)*100}%"></i></div></div>
+ <div class="sec"><b>Been there? Rank it</b><small>${rest.length} cafés</small></div>
+ ${rest.map(c=>`<div class="row"><div class="rt"><b>${esc(c.n)}</b><small>${esc(c.h)}</small></div><button class="pill sm" data-a="rk" data-v="${c.id}">Rank</button></div>`).join('')||'<p class="mut">You ranked every café. Legend.</p>'}
+ <div class="sec"><b>Your rankings</b><small>${mine.length}</small></div>
+ ${mine.sort((a,b)=>S.my[b.id]-S.my[a.id]).map(c=>`<div class="row"><div class="rt"><b>${esc(c.n)}</b><small>${esc(c.h)}</small></div><span class="sc ${S.my[c.id]<7.5?'md':''}">${S.my[c.id].toFixed(1)}</span></div>`).join('')}</div>`};
+SC.live=()=>`<div class="nav"><button data-a="go" data-v="challenge" aria-label="Back">${ic.back}</button><b>Live standings</b><span></span></div>
+ <div class="pad"><div class="month"><b>Philly study spots</b><small>Updated hourly</small></div>
+ ${TOP.map((c,i)=>`<div class="row"><span class="num ${i<3?'g':''}">${i+1}</span><div class="rt"><b>${esc(c.n)}${S.my[c.id]!=null?' <span class="role">You ranked</span>':''}</b><small>${esc(c.h)} · ${c.c+(S.my[c.id]!=null?1:0)} rankings</small></div><span class="mv ${c.mv>0?'up':c.mv<0?'dn':'eq'}">${c.mv>0?'▲'+c.mv:c.mv<0?'▼'+(-c.mv):'–'}</span><span class="sc">${c.s}</span></div>`).join('')}
+ <div class="sec"><b>Friend activity</b></div>
+ ${[['Jordan K.','moved Madis Coffee Roasters above KYN','5m'],['Maya R.','ranked her 8th café and earned Study Spot Scout','22m'],['Priya S.','ranked Board & Brew 9.0','1h']].map((f,i)=>`<div class="feed"><div class="av" style="background:${AVC[i]}">${f[0][0]}</div><div><p><b>${f[0]}</b> ${esc(f[1])}</p><small>${f[2]} ago</small></div></div>`).join('')}</div>`;
+SC.reveal=()=>{
+ const been=TOP.filter(c=>S.my[c.id]!=null).length;
+ const cards=S.lmode==='list'?TOP.map((c,i)=>`<div class="lcard"><div class="art">${latte(c.col[0],c.col[1],'c'+i,i%2===0)}<span class="rk">${i+1}</span></div><div class="in"><div class="rt"><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.c} student rankings${S.my[c.id]!=null?' · You ranked '+S.my[c.id].toFixed(1):''}</small></div><span class="sc">${c.s}</span></div></div>`).join('')
+  :`<div class="lcard" style="height:300px;background:#e8eef0;position:relative">${TOP.map((c,i)=>`<span class="num g" style="position:absolute;left:${12+((i*37)%78)}%;top:${10+((i*53)%80)}%">${i+1}</span>`).join('')}<p class="note" style="position:absolute;left:10px;right:10px;bottom:10px;margin:0">${ic.map}<span>Map view (illustrative)</span></p></div>`;
+ return `<div class="lhero">${latte('#5a3a24','#2a1a10','hero')}<div class="shade"></div>
+ <div class="lt"><button data-a="go" data-v="challenge" aria-label="Back">${ic.back}</button><span class="wm">beli</span><button data-a="toast" data-v="Share sheet (demo)" aria-label="Share">${ic.share}</button></div>
+ <div class="lm"><button data-a="lmode" data-v="list" class="${S.lmode==='list'?'on':''}">${ic.lines} List</button><button data-a="lmode" data-v="map" class="${S.lmode==='map'?'on':''}">${ic.map} Map</button></div>
+ <h2>Top 10 Study Cafés in Philly</h2></div>
+ <div class="lblk"><div class="lbtns"><button data-a="toast" data-v="Bookmarked all 10 (demo)">${ic.bmk}Bookmark all</button><button data-a="toast" data-v="Share sheet (demo)">${ic.share}Share</button></div>
+ <p><span class="ds">The top 10 study cafés in Philly, as ranked by students in the Study Spot Search</span></p>
+ <p>${ic.users} 1,248 participants joined this challenge</p>
+ <p>You've been to ${been} of 10</p></div>
+ <div class="lcards">${cards}</div>`;
+};
+SC.wrapped=()=>{
+ const ids=Object.keys(S.my).map(Number),r=ids.length;
+ const top=ids.sort((a,b)=>S.my[b]-S.my[a])[0];
+ const tagE=Object.entries(S.chipc).sort((a,b)=>b[1]-a[1]);
+ const pk=tagE[0];const persona=pk?PERSONA[pk[0]]:'The Café Explorer';
+ const pr=Object.entries(S.pricec).sort((a,b)=>b[1]-a[1])[0][0];
+ const tc=CAFES[top];
+ const SL=[
+  ['linear-gradient(160deg,#24505c,#3f8f8a)',`<span class="k">The Philly Study Spot Search</span><h3>Your Cafés Wrapped is here</h3><p>Two weeks, ${r} cafés and a lot of open tabs. Let's see where you studied.</p>`],
+  ['linear-gradient(160deg,#ff6a4d,#ffb35c)',`<span class="k">You ranked</span><span class="bn">${r}</span><h3>study cafés</h3><p>More than 82% of Penn searchers.</p>`],
+  ['linear-gradient(160deg,#2a3768,#6a7fd6)',`<span class="k">Your #1 study spot</span><h3>${esc(tc.n)}</h3><span class="sc">${S.my[top].toFixed(1)}</span><p>${esc(tc.h)}</p>`],
+  ['linear-gradient(160deg,#4a2c6f,#c0619a)',`<span class="k">Your study vibe</span><h3>${persona}</h3><p>The tags you used most:</p><div class="tags">${tagE.slice(0,3).map(t=>`<span>${esc(t[0])} ×${t[1]}</span>`).join('')}</div>`],
+  ['linear-gradient(160deg,#155e4a,#7fd0a8)',`<span class="k">Your price point</span><span class="bn">${pr}</span><h3>${PRICEL[pr]}</h3>`],
+  ['linear-gradient(160deg,#14353f,#24505c)',`<span class="k">Badge</span><h3>${r>=GOAL?'Study Spot Scout unlocked':`${GOAL-r} cafés from Study Spot Scout`}</h3><p>${r>=GOAL?'You ranked 8+ cafés and helped write Philly\'s Top 10.':'Rank '+GOAL+'+ cafés to earn it. There\'s still time before the reveal.'}</p><div class="sharer" style="position:relative;z-index:3">${['IG Story','Messages','Save'].map(x=>`<button class="chip" data-a="toast" data-v="Shared to ${x} (demo)">${x}</button>`).join('')}</div>`]];
+ const i=Math.min(S.ws,SL.length-1);
+ return `<div class="stw"><div class="bars">${SL.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+ <div class="stop"><span>Cafés Wrapped · ${i+1}/${SL.length}</span><button data-a="go" data-v="reveal" aria-label="Close Wrapped">${ic.x}</button></div>
+ <div class="slide" style="background:${SL[i][0]}">${SL[i][1]}</div>
+ <button class="tapz l" data-a="wprev" aria-label="Previous slide"></button><button class="tapz r" data-a="wnext" aria-label="Next slide"></button>
+ <p class="whint">Tap right for next, left to go back</p></div>`;
+};
+
+/* sheets */
+function sheet(){
+ if(S.sheet==='gate')return `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog" aria-label="Join to participate"><div class="grab"></div>
+  <h3>Join ${cn()} to vote</h3><p>Your friends are already voting on tonight's dinner. Get Beli to vote, add spots and see what the group has ranked.</p>
+  <button class="cta" data-a="join">Get Beli & join the Circle</button><button class="txt" data-a="close">Keep browsing</button></div>`;
+ if(S.rf){const f=S.rf,c=CAFES[f.id];let h='';
+  if(f.st===1)h=`<h3>How was ${esc(c.n)} for studying?</h3>
+   <div class="lbl">What's it good for?</div><div class="chips">${TAGS.map(x=>`<button class="chip ${f.ch.includes(x)?'on':''}" data-a="rch" data-v="${x}">${x}</button>`).join('')}</div>
+   <div class="lbl">Price</div><div class="chips">${PRICES.map(x=>`<button class="chip ${f.pr===x?'on':''}" data-a="rpr" data-v="${x}">${x}</button>`).join('')}</div>
+   <div class="lbl">Your verdict</div>${[['like','I liked it'],['fine','It was fine'],['no',"I didn't like it"]].map(x=>`<button class="opt" data-a="feel" data-v="${x[0]}"><span class="ol">${x[1]}</span></button>`).join('')}`;
+  else if(f.st===2){const o=CAFES[f.cmp];h=`<h3>Which is the better study spot?</h3><div class="big3">
+   <button class="cc" data-a="cmp" data-v="new"><b>${esc(c.n)}</b><small>${esc(c.h)}</small></button>
+   <button class="cc" data-a="cmp" data-v="old"><b>${esc(o.n)}</b><small>${esc(o.h)} · ${S.my[o.id].toFixed(1)}</small></button></div>
+   <button class="txt" data-a="cmp" data-v="tie">Too tough to call</button>`}
+  else h=`<div class="center"><div class="okc">${ic.check}</div><h3>${esc(c.n)}</h3><span class="sc" style="margin:6px auto;width:52px;height:52px;font-size:17px">${f.score.toFixed(1)}</span>
+   ${f.ch.length||f.pr?`<div class="chips" style="justify-content:center">${[...f.ch,f.pr].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+   <p>Added to the Philly Study Spot Search.${ranked()>=GOAL?' <b>Badge unlocked: Study Spot Scout!</b>':` ${GOAL-ranked()} more for your badge.`}</p></div>
+   <button class="cta" data-a="close">Done</button><button class="txt" data-a="go" data-v="live">See live standings</button>`;
+  return `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog" aria-label="Rank a café"><div class="grab"></div>${h}</div>`;
+ }
+ return '';
+}
+function tabbar(){
+ if(S.screen==='web')return `<div class="gate"><span>View only</span><button class="pill" data-a="gate">Get Beli to vote</button></div>`;
+ if(['create','wrapped'].includes(S.screen))return '';
+ if(S.screen==='reveal')return `<button class="fab" data-a="go" data-v="wrapped">${ic.star} See your Wrapped</button>`;
+ const c=S.idea==='circles';
+ const items=[['Feed',ic.feed,c?'circle':'home'],['Your Lists',ic.list,c?'circle':'rank'],['Search','',c?'search':'challenge'],['Explore',ic.compass,c?'campus':'live'],['Profile',ic.user,c?'admin':'reveal']];
+ return `<div class="tb">${items.map(i=>`<button data-a="go" data-v="${i[2]}" class="${S.screen===i[2]?'on':''}">${i[0]==='Search'?`<span class="plus">${ic.search}</span>`:i[1]}<span>${i[0]}</span></button>`).join('')}</div>`;
+}
+
+/* render */
+function renderPhone(){
+ const dk=['reveal','wrapped'].includes(S.screen);
+ $('#scr').innerHTML=`<div class="sb ${dk?'dk':''}"><span>9:41</span><span class="isl"></span><span>5G ▮</span></div><div class="bd" id="bd" ${S.screen==='wrapped'?'style="display:flex;flex-direction:column;overflow:hidden"':''}>${S.screen==='wrapped'?SC.wrapped().replace('class="stw"','class="stw" style="flex:1"'):SC[S.screen]()}</div>${tabbar()}${sheet()}${S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:''}`;
+}
+function renderSide(){
+ const I=IDEAS[S.idea],i=curStep(),st=I.steps[i];
+ $('#take').innerHTML=`${esc(I.take)}<small>${esc(I.sub)}</small>`;
+ $('#steps').innerHTML=I.steps.map((s,k)=>`<li><button data-a="step" data-v="${k}" class="${k===i?'on':''}" aria-current="${k===i?'step':'false'}"><span class="n">${k+1}</span><span>${esc(s.t)}</span></button></li>`).join('');
+ $('#why').innerHTML=`<p class="k">${esc(I.name)} · step ${i+1} of ${I.steps.length}</p><h2>${esc(st.t)}</h2><p style="margin:0">${esc(st.d)}</p>
+ <h4>How it works</h4><ul>${st.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+ <h4>Why it works</h4>${st.why.map(w=>`<div class="ev">${w.st?`<span class="st">${esc(w.st)}</span>`:''}<p>${esc(w.t)}</p><small>${esc(w.s)}</small></div>`).join('')}
+ <div class="pn">${i>0?`<button data-a="step" data-v="${i-1}">← ${esc(I.steps[i-1].t)}</button>`:''}${i<I.steps.length-1?`<button class="go" data-a="step" data-v="${i+1}">Next: ${esc(I.steps[i+1].t)} →</button>`:`<button class="go" data-a="idea" data-v="${S.idea==='circles'?'cafe':'circles'}">Switch to ${S.idea==='circles'?'Study café crawl':'Circles'} →</button>`}</div>`;
+ $('#launch').innerHTML=`<h3>${esc(I.launch.h)}</h3>`+I.launch.c.map(c=>`<div class="lc"><b>${esc(c[0])}</b><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ document.querySelectorAll('.ideas button').forEach(b=>{const on=b.dataset.v===S.idea;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+}
+function render(keepScroll){const bd=$('#bd'),y=keepScroll&&bd?bd.scrollTop:0;renderPhone();renderSide();if(keepScroll)$('#bd').scrollTop=y}
+let tt;
+function toast(m){S.toast=m;render(true);clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render(true)},1800)}
+function go(sc,extra){Object.assign(S,{screen:sc,sheet:null,rf:null,mm:null},extra||{});render()}
+const NEEDS_MADE=['circle','campus','admin','invite','web'],NEEDS_CJ=['challenge','rank','live','reveal','wrapped'];
+function openBoardBrew(){if(S.my[0]==null)S.rf={id:0,st:1,ch:['Free Wi-Fi','Good seating'],pr:'$$',feel:null,cmp:null,score:0}}
+
+const A={
+ idea:v=>{S.idea=v;lastStep=0;try{history.replaceState(null,'','#'+v)}catch(e){}go(IDEAS[v].steps[0].sc,IDEAS[v].steps[0].tab?{tab:IDEAS[v].steps[0].tab}:{})},
+ step:v=>{const s=IDEAS[S.idea].steps[+v];lastStep=+v;
+  const ex=s.tab?{tab:s.tab}:{};
+  if(NEEDS_MADE.includes(s.sc))ex.made=true;
+  if(NEEDS_CJ.includes(s.sc))ex.cj=true;
+  if(s.sc==='search')ex.stab='Circles';
+  if(s.sc==='wrapped')ex.ws=0;
+  go(s.sc,ex);
+  if(s.sc==='rank'){openBoardBrew();render(true)}
+  if(matchMedia('(max-width:760px)').matches)$('.pw').scrollIntoView({behavior:'smooth',block:'start'})},
+ go:v=>{const ex={};if(NEEDS_MADE.includes(v))ex.made=true;if(NEEDS_CJ.includes(v))ex.cj=true;if(v==='wrapped')ex.ws=0;go(v,ex)},
+ org:v=>{S.org=+v;go('org')},
+ tab:v=>{S.tab=v;render()},
+ stab:v=>{S.stab=v;render()},
+ req:v=>{if(S.req.includes(v))return;S.req.push(v);
+  const parent=ORGS.find(o=>o.sub.some(g=>g[0]===v));
+  if(parent&&!S.req.includes(parent.n)){S.req.push(parent.n);toast('Requested '+v+' + its Circle')}else toast('Request sent to the admins')},
+ cover:v=>{S.cover=+v;render(true)},
+ priv:v=>{S.priv=v;render(true)},
+ make:()=>{if(!S.cname.trim()){toast('Give your Circle a name');return}S.made=true;go('invite')},
+ share:v=>{S.app=v;render(true)},
+ gate:()=>{S.sheet='gate';render(true)},
+ join:()=>{S.mcount++;go('circle',{tab:'vote'});toast('You joined '+(S.cname||'the Circle'))},
+ close:()=>{S.sheet=null;S.rf=null;render(true)},
+ want:v=>{const w=S.wtt[+v];w.mine=!w.mine;w.k+=w.mine?1:-1;if(w.mine&&!w.w.includes('Y'))w.w.unshift('Y');if(!w.mine)w.w=w.w.filter(x=>x!=='Y');render(true)},
+ add:()=>{const p=S.pool.shift();if(!p){toast('Search to add more spots (demo)');return}S.wtt.push({n:p[0],c:p[1],k:1,w:['Y'],mine:true});toast('Added '+p[0]+' to the list')},
+ vote:v=>{if(S.voted===v)return;if(S.voted)S.vote[S.voted]--;S.vote[v]++;S.voted=v;render(true)},
+ camp:v=>{S.camp=v;render(true)},
+ metric:v=>{S.metric=v;render(true)},
+ appr:v=>{const r=S.reqs.splice(+v,1)[0];S.mem.push({n:r.n,r:''});S.mcount++;toast(r.n+' joined the Circle')},
+ decl:v=>{const r=S.reqs.splice(+v,1)[0];toast('Declined '+r.n)},
+ newgrp:()=>{const n=['Exec Board','First-Years'][S.groups.length-2];if(!n){toast('Group limit for the demo');return}S.groups.push([n,1]);toast('Created '+n)},
+ mm:v=>{S.mm=S.mm===+v?null:+v;render(true)},
+ role:v=>{const m=S.mem[+v];m.r=m.r?'':'Co-admin';S.mm=null;toast(m.r?m.n+' is now a co-admin':m.n+' is no longer an admin')},
+ rm:v=>{const m=S.mem.splice(+v,1)[0];S.mcount--;S.mm=null;toast('Removed '+m.n)},
+ toast:v=>toast(v),
+ scan:()=>{S.cj=true;render();toast('Joined the Study Spot Search')},
+ rk:v=>{S.rf={id:+v,st:1,ch:[],pr:null,feel:null,cmp:null,score:0};render(true)},
+ rch:v=>{const c=S.rf.ch;const i=c.indexOf(v);i<0?c.push(v):c.splice(i,1);render(true)},
+ rpr:v=>{S.rf.pr=S.rf.pr===v?null:v;render(true)},
+ feel:v=>{const f=S.rf;f.feel=v;const ids=Object.keys(S.my).map(Number);
+  const band=v==='like'?[7.5,10]:v==='fine'?[5,7.4]:[1,4.9];
+  const inBand=ids.filter(i=>S.my[i]>=band[0]&&S.my[i]<=band[1]);
+  const pool=inBand.length?inBand:ids;
+  f.cmp=pool[Math.floor(Math.random()*pool.length)];f.band=band;f.st=2;render(true)},
+ cmp:v=>{const f=S.rf,o=S.my[f.cmp],b=f.band;let s=v==='new'?o+0.3:v==='old'?o-0.3:o;
+  s=Math.max(b[0],Math.min(b[1],s));f.score=Math.round(s*10)/10;
+  S.my[f.id]=f.score;f.ch.forEach(x=>S.chipc[x]=(S.chipc[x]||0)+1);if(f.pr)S.pricec[f.pr]=(S.pricec[f.pr]||0)+1;f.st=3;render(true)},
+ lmode:v=>{S.lmode=v;render(true)},
+ wnext:()=>{if(S.ws<5){S.ws++;render()}else go('reveal')},
+ wprev:()=>{if(S.ws>0){S.ws--;render()}}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset.v,el)}});
+document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;S[f]=e.target.value;
+ if(f==='cname'){const c=$('#cov');if(c)c.textContent=e.target.value||'Your Circle'}});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const n=IDEAS[S.idea].steps.length,i=curStep();
+ if(e.key==='ArrowRight'&&i<n-1)A.step(i+1);if(e.key==='ArrowLeft'&&i>0)A.step(i-1)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h==='cafe'||h==='circles')&&h!==S.idea)A.idea(h)});
+$('#srcs').textContent=SRC;
+if(location.hash==='#cafe')A.idea('cafe');else render();
+}
+</script>
+
+</body>
+</html>
